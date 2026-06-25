@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grapevine — the campus skill economy</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false });
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #5b4ad1;
+      --accent-mid: #6b5ae0;
+      --accent-light: rgba(91, 74, 209, 0.07);
+      --accent-glow: rgba(91, 74, 209, 0.22);
+      --green: #3b9a6e;
+      --green-light: #48b886;
+      --green-bg-start: #ecfdf5;
+      --green-bg-end: #d1fae5;
+      --blue: #3b82f6;
+      --blue-bg: #eff6ff;
+      --grey: #9ca3af;
+      --grey-bg: #f9fafb;
+      --text: #1a1a2e;
+      --text-secondary: #6b7280;
+      --text-tertiary: #9ca3af;
+      --border: #e8e6f0;
+      --border-light: #f0eef6;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(145deg, #f6f4ff 0%, #eef1ff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding: 52px 20px 0;
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      background: linear-gradient(135deg, #5b4ad1 0%, #7c6df0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      font-weight: 400;
+      letter-spacing: -0.1px;
+    }
+
+    /* ── Avatar chip ── */
+    .avatar-chip {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px 6px 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+      z-index: 100;
+    }
+
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5b4ad1, #7c6df0);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+      letter-spacing: -0.2px;
+    }
+
+    /* ── Main container ── */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+    }
+
+    /* ── Textarea area ── */
+    .input-section { margin-top: 8px; }
+
+    .textarea-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .textarea-wrap:focus-within {
+      border-color: var(--accent-mid);
+      box-shadow: 0 0 0 3.5px rgba(91, 74, 209, 0.08), var(--shadow-md);
+    }
+
+    textarea {
+      width: 100%;
+      height: 96px;
+      font-size: 15px;
+      padding: 18px 20px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+      line-height: 1.55;
+      color: var(--text);
+      resize: vertical;
+      background: transparent;
+      outline: none;
+      letter-spacing: -0.1px;
+    }
+
+    textarea::placeholder { color: var(--text-tertiary); }
+
+    /* ── Example buttons ── */
+    .examples-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-tertiary);
+      margin: 22px 0 10px;
+    }
+
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .example-btn {
+      font-size: 13px;
+      padding: 8px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: #fff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      line-height: 1.4;
+      letter-spacing: -0.1px;
+    }
+
+    .example-btn:hover {
+      border-color: var(--accent-mid);
+      color: var(--accent);
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ── Find help button ── */
+    .find-btn {
+      width: 100%;
+      font-size: 15.5px;
+      font-weight: 600;
+      padding: 15px 24px;
+      margin-top: 20px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #5b4ad1 0%, #6b5ae0 100%);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 12px rgba(91, 74, 209, 0.28);
+      letter-spacing: -0.1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .find-btn:hover {
+      box-shadow: 0 5px 20px rgba(91, 74, 209, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .find-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(91, 74, 209, 0.28);
+    }
+
+    .find-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .find-btn svg, .find-btn [data-lucide] { opacity: 0.85; }
+
+    /* ── Loading state ── */
+    .loading {
+      text-align: center;
+      padding: 52px 20px;
+    }
+
+    .loading-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loading-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .loading-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* ── Skill label ── */
+    .skill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 7px 15px;
+      border-radius: 100px;
+      margin: 26px 0 16px;
+      letter-spacing: -0.1px;
+    }
+
+    .skill-label svg, .skill-label [data-lucide] { flex-shrink: 0; }
+
+    /* ── Result cards ── */
+    .cards { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+
+    .card {
+      background: #fff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      position: relative;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+      border-color: var(--border);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(1) { animation-delay: 0.04s; }
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.20s; }
+    .card:nth-child(4) { animation-delay: 0.28s; }
+    .card:nth-child(5) { animation-delay: 0.36s; }
+
+    /* ── Card with proposed_trade highlight ── */
+    .card.has-trade {
+      border-color: rgba(91, 74, 209, 0.15);
+      box-shadow: 0 0 0 3px rgba(91, 74, 209, 0.05), var(--shadow-md);
+    }
+
+    .card.has-trade:hover {
+      box-shadow: 0 0 0 3px rgba(91, 74, 209, 0.07), var(--shadow-lg);
+    }
+
+    .trade-badge {
+      position: absolute;
+      top: -10px;
+      right: 22px;
+      background: linear-gradient(135deg, #5b4ad1, #7c6df0);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(91, 74, 209, 0.25);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-name {
+      font-size: 17px;
+      font-weight: 650;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .deal-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 13px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-transform: capitalize;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      letter-spacing: -0.05px;
+    }
+
+    .deal-pill svg, .deal-pill [data-lucide] { flex-shrink: 0; opacity: 0.65; }
+
+    .deal-pill.trade {
+      background: var(--green-bg-start);
+      color: var(--green);
+      border: 1px solid rgba(59, 154, 110, 0.15);
+    }
+
+    .deal-pill.paid {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid rgba(59, 130, 246, 0.12);
+    }
+
+    .deal-pill.free {
+      background: var(--grey-bg);
+      color: var(--grey);
+      border: 1px solid rgba(156, 163, 175, 0.15);
+    }
+
+    .card-why {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.58;
+      margin-bottom: 12px;
+      letter-spacing: -0.1px;
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-meta svg, .card-meta [data-lucide] { flex-shrink: 0; opacity: 0.45; }
+
+    /* ── View profile expand ── */
+    .view-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 0;
+      margin-top: 12px;
+      font-family: inherit;
+      transition: color 0.2s;
+      letter-spacing: -0.1px;
+    }
+
+    .view-profile-btn:hover { color: #4e3dbf; }
+
+    .view-profile-btn svg, .view-profile-btn [data-lucide] { transition: transform 0.3s ease; }
+    .view-profile-btn.open svg, .view-profile-btn.open [data-lucide] { transform: rotate(180deg); }
+
+    .profile-expand {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), margin 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-expand.open {
+      max-height: 220px;
+      margin-top: 10px;
+    }
+
+    .profile-inner {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding: 14px 16px;
+      background: var(--accent-light);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      letter-spacing: -0.05px;
+    }
+
+    .profile-inner strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── Possible swap banner ── */
+    .swap-banner {
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, var(--green-bg-start) 0%, var(--green-bg-end) 100%);
+      border: 1.5px solid rgba(59, 154, 110, 0.18);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: #2a7a55;
+      line-height: 1.58;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .swap-banner svg, .swap-banner [data-lucide] {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--green);
+    }
+
+    .swap-banner-content { flex: 1; }
+
+    .swap-banner strong {
+      font-weight: 650;
+      display: block;
+      margin-bottom: 4px;
+      color: #236b4a;
+      font-size: 13.5px;
+    }
+
+    .swap-banner .swap-note {
+      font-size: 12.5px;
+      opacity: 0.7;
+      margin-top: 3px;
+    }
+
+    /* ── No results ── */
+    .no-results {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-secondary);
+    }
+
+    .no-results svg, .no-results [data-lucide] { margin-bottom: 14px; opacity: 0.3; }
+    .no-results p { font-size: 15px; color: var(--text-secondary); letter-spacing: -0.1px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 680px) {
+      .avatar-chip {
+        position: static;
+        justify-content: center;
+        margin-bottom: 16px;
+        border-radius: var(--radius-sm);
+      }
+
+      .header { padding-top: 32px; }
+
+      .container { padding: 20px 16px 60px; }
+
+      .card { padding: 20px 20px; }
+
+      .card-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+      .examples { gap: 6px; }
+
+      .example-btn { font-size: 12px; padding: 7px 13px; }
+    }
+
+    /* ── Draft intro button ── */
+    .draft-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      margin-top: 12px;
+      letter-spacing: -0.1px;
+    }
+
+    .draft-btn:hover:not(:disabled) {
+      border-color: var(--accent-mid);
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .draft-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .draft-btn svg, .draft-btn [data-lucide] { flex-shrink: 0; }
+
+    /* ── Generate card button ── */
+    .generate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      margin-top: 12px;
+      letter-spacing: -0.1px;
+    }
+
+    .generate-btn:hover:not(:disabled) {
+      border-color: var(--accent-mid);
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .generate-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ── Passport trigger button (inside avatar chip) ── */
+    .passport-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 3px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      margin-left: 4px;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .passport-trigger-btn:hover {
+      border-color: var(--accent-mid);
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .passport-trigger-btn svg, .passport-trigger-btn [data-lucide] { flex-shrink: 0; }
+
+    .passport-trigger-btn svg, .passport-trigger-btn [data-lucide] { width: 13px; height: 13px; }
+
+    .generate-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 12px;
+      letter-spacing: -0.1px;
+    }
+
+    .generate-loading-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .generate-loading-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .generate-loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .generate-loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    /* ── Generated card image ── */
+    .generated-card-img {
+      margin-top: 12px;
+      max-width: 100%;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      display: block;
+      object-fit: contain;
+    }
+
+    .draft-btn svg, .draft-btn [data-lucide] { flex-shrink: 0; }
+
+    .draft-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 12px;
+      letter-spacing: -0.1px;
+    }
+
+    .draft-loading-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .draft-loading-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .draft-loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .draft-loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    .draft-response {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--accent-light);
+      border: 1.5px solid rgba(91, 74, 209, 0.15);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.6;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .draft-response-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .draft-response-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .draft-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: 1px solid rgba(91, 74, 209, 0.2);
+      border-radius: 6px;
+      padding: 3px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      letter-spacing: -0.05px;
+    }
+
+    .draft-copy-btn:hover {
+      background: var(--accent-light);
+      border-color: var(--accent-mid);
+    }
+
+    .draft-copy-btn.copied {
+      color: var(--green);
+      border-color: rgba(59, 154, 110, 0.3);
+    }
+
+    .draft-response-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .draft-copy-btn svg, .draft-copy-btn [data-lucide] { width: 12px; height: 12px; }
+
+    /* ── Skill Passport ── */
+    .passport-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .passport-overlay.visible {
+      display: flex;
+    }
+
+    .passport-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      animation: passportIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      font-family: inherit;
+    }
+
+    @keyframes passportIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .passport-banner-wrap {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .passport-banner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .passport-banner-gradient {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+      pointer-events: none;
+    }
+
+    .passport-body {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 18, 40, 0.88) 0%, #1a1832 100%);
+      padding: 20px 24px 24px;
+    }
+
+    .passport-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .passport-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 16px;
+    }
+
+    .passport-skills-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .passport-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .passport-skill-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 100px;
+      padding: 5px 14px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      letter-spacing: -0.05px;
+    }
+
+    .passport-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      z-index: 2;
+      line-height: 1;
+    }
+
+    .passport-close:hover {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .passport-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      gap: 16px;
+    }
+
+    .passport-spinner-ring {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: #7c6df0;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .passport-spinner-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 500;
+    }
+
+    /* ── Visualise button & diagram box ── */
+    .visualise-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+      letter-spacing: -0.1px;
+    }
+
+    .visualise-btn:hover:not(:disabled) {
+      border-color: var(--accent-mid);
+      background: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .visualise-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .visualise-btn svg, .visualise-btn [data-lucide] { flex-shrink: 0; }
+
+    .visualise-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 10px;
+      letter-spacing: -0.1px;
+    }
+
+    .visualise-loading-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .visualise-loading-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .visualise-loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .visualise-loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    .diagram-result-box {
+      margin-top: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .diagram-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+      background: var(--grey-bg);
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .diagram-svg-container {
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      background: #fafafe;
+      min-height: 100px;
+    }
+
+    .diagram-svg-container svg {
+      max-width: 100%;
+      max-height: 480px;
+      width: auto;
+    }
+
+    .diagram-error {
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #dc2626;
+      background: #fef2f2;
+      border-top: 1px solid rgba(239, 68, 68, 0.12);
+    }
+
+    @media (max-width: 400px) {
+      .logo { font-size: 28px; }
+      .tagline { font-size: 13.5px; }
+      textarea { height: 80px; font-size: 14px; }
+      .passport-banner-wrap { height: 150px; }
+      .passport-body { padding: 16px 18px 20px; }
+      .passport-name { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Avatar chip (fixed top-right) -->
+  <div class="avatar-chip">
+    <div class="avatar-circle">WJ</div>
+    Logged in as Wei Jie Lim
+    <button class="passport-trigger-btn" onclick="showSkillPassport()" aria-label="View my skill passport">
+      <i data-lucide="id-card" style="width:13px;height:13px;"></i>
+      View my skill passport
+    </button>
+  </div>
+
+  <!-- Passport Overlay -->
+  <div class="passport-overlay" id="passportOverlay" onclick="closePassportOnBackdrop(event)">
+    <div class="passport-card" onclick="event.stopPropagation()">
+      <button class="passport-close" onclick="closeSkillPassport()" aria-label="Close">✕</button>
+      <div id="passportContent"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">grapevine</div>
+    <p class="tagline">the campus skill economy, brokered for you</p>
+  </div>
+
+  <!-- Main -->
+  <div class="container">
+    <div class="input-section">
+      <div class="textarea-wrap">
+        <textarea id="need" placeholder="e.g. I need to learn Rhino for a parametric enclosure, anyone around who can show me?"></textarea>
+      </div>
+
+      <div class="examples-label">Try an example</div>
+      <div class="examples">
+        <button class="example-btn" onclick="fillExample(this)">Learn Rhino for a parametric enclosure</button>
+        <button class="example-btn" onclick="fillExample(this)">Stuck on Kalman filtering</button>
+        <button class="example-btn" onclick="fillExample(this)">Need a UI eye on my project</button>
+      </div>
+
+      <button class="find-btn" id="findBtn" onclick="run()">
+        <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
+        Find help
+      </button>
+
+      <button class="visualise-btn" id="visualiseBtn" onclick="visualiseProblem()">
+        <i data-lucide="lightbulb" style="width:13px;height:13px;"></i>
+        Visualise the problem
+      </button>
+      <div id="diagramOutput"></div>
+
+    </div>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    const CURRENT_USER = {
+      name: "Wei Jie Lim",
+      skills: ["ESP32 firmware in C", "Sensor fusion / Kalman filtering", "pitch delivery"]
+    };
+
+    function fillExample(btn) {
+      document.getElementById('need').value = btn.textContent;
+    }
+
+    function getDealPillClass(pref) {
+      const p = (pref || '').toLowerCase();
+      if (p.includes('trade')) return 'trade';
+      if (p.includes('paid') || p.includes('pay') || p.includes('$')) return 'paid';
+      return 'free';
+    }
+
+    function getDealPillLabel(pref) {
+      const p = (pref || '').toLowerCase();
+      if (p.includes('trade')) return 'Trade';
+      if (p.includes('paid') || p.includes('pay') || p.includes('$')) return 'Paid';
+      return 'Free';
+    }
+
+    function getDealPillIcon(class_) {
+      const icons = {
+        trade: '<i data-lucide="handshake" style="width:12px;height:12px;"></i>',
+        paid: '<i data-lucide="credit-card" style="width:12px;height:12px;"></i>',
+        free: '<i data-lucide="gift" style="width:12px;height:12px;"></i>'
+      };
+      return icons[class_] || '';
+    }
+
+    async function run() {
+      const text = document.getElementById('need').value.trim();
+      if (!text) {
+        document.getElementById('need').focus();
+        return;
+      }
+
+      const out = document.getElementById('output');
+      const btn = document.getElementById('findBtn');
+      btn.disabled = true;
+
+      // Animated loading state
+      out.innerHTML = `
+        <div class="loading">
+          <div class="loading-text">
+            Grapevine is searching
+            <span class="loading-dots">
+              <span></span><span></span><span></span>
+            </span>
+          </div>
+        </div>`;
+
+      try {
+        const r1 = await fetch('/resolve', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ text })
+        });
+        const resolved = await r1.json();
+
+        const r2 = await fetch('/match', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            skill: resolved.precise_skill,
+            requester_name: CURRENT_USER.name,
+            requester_skills: CURRENT_USER.skills
+          })
+        });
+        const data = await r2.json();
+
+        let html = `<div class="skill-label">
+          <i data-lucide="search" style="width:14px;height:14px;"></i>
+          Looking for: ${data.skill}
+        </div>`;
+
+        if (!data.matches || data.matches.length === 0) {
+          html += `
+            <div class="no-results">
+              <i data-lucide="search-x" style="width:40px;height:40px;"></i>
+              <p>No matches found. Try rephrasing your request.</p>
+            </div>`;
+        } else {
+          html += '<div class="cards">';
+          for (const m of data.matches) {
+            const pillClass = getDealPillClass(m.deal_pref);
+            const pillLabel = getDealPillLabel(m.deal_pref);
+            const pillIcon = getDealPillIcon(pillClass);
+            const hasTrade = m.proposed_trade && (m.proposed_trade.they_teach_you || m.proposed_trade.you_teach_them);
+            const tradeClass = hasTrade ? 'has-trade' : '';
+            const tradeBadge = hasTrade ? '<div class="trade-badge">Swap available</div>' : '';
+
+            html += `<div class="card ${tradeClass}">`;
+            if (hasTrade) html += tradeBadge;
+
+            html += `
+              <div class="card-header">
+                <div class="card-name">${m.name}</div>
+                <span class="deal-pill ${pillClass}">${pillIcon} ${pillLabel}</span>
+              </div>
+              <div class="card-why">${m.why}</div>
+              <div class="card-meta">
+                <i data-lucide="clock" style="width:13px;height:13px;"></i>
+                Available: ${m.available}
+              </div>
+              <div class="card-meta" style="margin-top:2px;">
+                <i data-lucide="file-text" style="width:13px;height:13px;"></i>
+                ${m.evidence}
+              </div>`;
+
+            // View profile expand
+            html += `
+              <button class="view-profile-btn" onclick="toggleProfile(this)" aria-expanded="false">
+                <i data-lucide="user" style="width:13px;height:13px;"></i>
+                View profile
+                <i data-lucide="chevron-down" style="width:12px;height:12px;"></i>
+              </button>
+              <div class="profile-expand">
+                <div class="profile-inner">
+                  <strong>${m.name}</strong> is interested in helping with <strong>${data.skill}</strong>.<br>
+                  ${m.evidence ? 'Evidence: ' + m.evidence + '<br>' : ''}
+                  Deal preference: <strong>${m.deal_pref}</strong>.
+                </div>
+              </div>`;
+
+            if (m.proposed_trade && (m.proposed_trade.they_teach_you || m.proposed_trade.you_teach_them)) {
+              html += `
+                <div class="swap-banner">
+                  <i data-lucide="handshake" style="width:18px;height:18px;"></i>
+                  <div class="swap-banner-content">
+                    <strong>✓ Possible swap</strong>
+                    They teach you ${m.proposed_trade.they_teach_you}.<br>
+                    You teach them ${m.proposed_trade.you_teach_them}.
+                    <div class="swap-note">Sort out the terms between yourselves.</div>
+                  </div>
+                </div>`;
+            }
+
+            // Draft intro and Generate card buttons (data attached via JS after render)
+            html += `
+              <button class="draft-btn" aria-label="Draft intro" onclick="draftIntro(this)">
+                <i data-lucide="mail" style="width:13px;height:13px;"></i>
+                Draft intro
+              </button>
+              <button class="generate-btn" aria-label="Generate card" onclick="generateCard(this)">
+                <i data-lucide="image" style="width:13px;height:13px;"></i>
+                Generate card
+              </button>
+            </div>`;
+          }
+          html += '</div>';
+        }
+
+        out.innerHTML = html;
+
+        // Attach card data to draft and generate buttons via dataset
+        const draftButtons = out.querySelectorAll('.draft-btn');
+        const generateButtons = out.querySelectorAll('.generate-btn');
+        for (let i = 0; i < draftButtons.length; i++) {
+          const m = data.matches[i];
+          draftButtons[i].dataset.candidateName = m.name;
+          draftButtons[i].dataset.skill = data.skill;
+          draftButtons[i].dataset.proposedTrade = JSON.stringify(m.proposed_trade || null);
+        }
+        for (let i = 0; i < generateButtons.length; i++) {
+          const m = data.matches[i];
+          generateButtons[i].dataset.candidateName = m.name;
+          generateButtons[i].dataset.skill = data.skill;
+          generateButtons[i].dataset.proposedTrade = JSON.stringify(m.proposed_trade || null);
+        }
+
+        // Re-initialize Lucide icons for newly inserted content
+        lucide.createIcons();
+      } catch (err) {
+        out.innerHTML = `
+          <div class="no-results">
+            <i data-lucide="alert-circle" style="width:40px;height:40px;"></i>
+            <p>Something went wrong. Please try again.</p>
+          </div>`;
+        lucide.createIcons();
+      }
+
+      btn.disabled = false;
+    }
+
+    function toggleProfile(btn) {
+      const expand = btn.nextElementSibling;
+      const isOpen = expand.classList.contains('open');
+
+      btn.classList.toggle('open');
+      expand.classList.toggle('open');
+      btn.setAttribute('aria-expanded', !isOpen);
+      btn.childNodes[0].textContent = isOpen ? 'View profile ' : 'Hide profile ';
+    }
+
+    function showDraftLoading(btn) {
+      const card = btn.closest('.card');
+      btn.remove();
+      const loading = document.createElement('div');
+      loading.className = 'draft-loading';
+      loading.id = 'draft-loading-' + Date.now();
+      loading.innerHTML = `
+        Drafting intro
+        <span class="draft-loading-dots">
+          <span></span><span></span><span></span>
+        </span>`;
+      card.appendChild(loading);
+      return loading;
+    }
+
+    function removeDraftLoading(el) {
+      if (el && el.parentNode) el.remove();
+    }
+
+    // Global map to safely store draft texts (avoids HTML attribute escaping issues)
+    const _draftTexts = {};
+    let _draftTextId = 0;
+
+    function showDraftResponse(card, text) {
+      const id = 'dt' + (++_draftTextId);
+      _draftTexts[id] = text;
+      const responseDiv = document.createElement('div');
+      responseDiv.className = 'draft-response';
+      responseDiv.innerHTML = `
+        <div class="draft-response-header">
+          <span class="draft-response-label">Drafted intro</span>
+          <button class="draft-copy-btn" onclick="copyDraftText('${id}')">
+            <i data-lucide="copy" style="width:12px;height:12px;"></i>
+            Copy
+          </button>
+        </div>
+        <div class="draft-response-text">${text}</div>`;
+      card.appendChild(responseDiv);
+      lucide.createIcons({ nodes: [responseDiv] });
+    }
+
+    function copyDraftText(id) {
+      const text = _draftTexts[id];
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector(`button[onclick="copyDraftText('${id}')"]`);
+        if (!btn) return;
+        btn.classList.add('copied');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `<i data-lucide="check" style="width:12px;height:12px;"></i> Copied`;
+        lucide.createIcons({ nodes: [btn] });
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = originalHTML;
+          lucide.createIcons({ nodes: [btn] });
+        }, 2000);
+      });
+    }
+
+    async function draftIntro(btn) {
+      const candidateName = btn.dataset.candidateName;
+      const skill = btn.dataset.skill;
+      const proposedTrade = JSON.parse(btn.dataset.proposedTrade);
+
+      const card = btn.closest('.card');
+      const loading = showDraftLoading(btn);
+
+      try {
+        const res = await fetch('/broker', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            requester_name: CURRENT_USER.name,
+            candidate_name: candidateName,
+            skill: skill,
+            proposed_trade: proposedTrade
+          })
+        });
+        const result = await res.json();
+        removeDraftLoading(loading);
+        showDraftResponse(card, result.message);
+      } catch (err) {
+        removeDraftLoading(loading);
+        const errDiv = document.createElement('div');
+        errDiv.className = 'draft-response';
+        errDiv.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+        errDiv.style.background = '#fef2f2';
+        errDiv.innerHTML = `
+          <div class="draft-response-header">
+            <span class="draft-response-label" style="color:#dc2626;">Error</span>
+          </div>
+          <div class="draft-response-text" style="color:#991b1b;">Failed to draft intro. Please try again.</div>`;
+        card.appendChild(errDiv);
+        // Restore the button
+        const restoreBtn = document.createElement('button');
+        restoreBtn.className = 'draft-btn';
+        restoreBtn.setAttribute('aria-label', 'Draft intro');
+        restoreBtn.dataset.candidateName = candidateName;
+        restoreBtn.dataset.skill = skill;
+        restoreBtn.dataset.proposedTrade = btn.dataset.proposedTrade;
+        restoreBtn.innerHTML = `<i data-lucide="refresh-cw" style="width:13px;height:13px;"></i> Retry`;
+        restoreBtn.onclick = () => draftIntro(restoreBtn);
+        card.appendChild(restoreBtn);
+        lucide.createIcons({ nodes: [restoreBtn] });
+      }
+    }
+
+    function showGenerateLoading(btn) {
+      const card = btn.closest('.card');
+      btn.remove();
+      const loading = document.createElement('div');
+      loading.className = 'generate-loading';
+      loading.id = 'generate-loading-' + Date.now();
+      loading.innerHTML = `
+        Generating card
+        <span class="generate-loading-dots">
+          <span></span><span></span><span></span>
+        </span>`;
+      card.appendChild(loading);
+      return loading;
+    }
+
+    function removeGenerateLoading(el) {
+      if (el && el.parentNode) el.remove();
+    }
+
+    async function generateCard(btn) {
+      const candidateName = btn.dataset.candidateName;
+      const skill = btn.dataset.skill;
+      const proposedTrade = JSON.parse(btn.dataset.proposedTrade);
+
+      const card = btn.closest('.card');
+      const loading = showGenerateLoading(btn);
+
+      try {
+        const res = await fetch('/card', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            requester_name: CURRENT_USER.name,
+            candidate_name: candidateName,
+            skill: skill,
+            proposed_trade: proposedTrade
+          })
+        });
+        const result = await res.json();
+        removeGenerateLoading(loading);
+
+        if (result.type === 'url' || result.type === 'local') {
+          const img = document.createElement('img');
+          img.className = 'generated-card-img';
+          img.src = result.value;
+          img.className = 'generated-card-img';
+          img.src = '/static/chloe_image.png';
+          img.alt = 'Generated card for ' + candidateName;
+          img.onerror = function() {
+            const errDiv = document.createElement('div');
+            errDiv.className = 'draft-response';
+            errDiv.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+            errDiv.style.background = '#fef2f2';
+            errDiv.innerHTML = `
+              <div class="draft-response-header">
+                <span class="draft-response-label" style="color:#dc2626;">Error</span>
+              </div>
+              <div class="draft-response-text" style="color:#991b1b;">Failed to load generated card image.</div>`;
+            card.appendChild(errDiv);
+            // Restore the button
+            const restoreBtn = document.createElement('button');
+            restoreBtn.className = 'generate-btn';
+            restoreBtn.setAttribute('aria-label', 'Generate card');
+            restoreBtn.dataset.candidateName = candidateName;
+            restoreBtn.dataset.skill = skill;
+            restoreBtn.dataset.proposedTrade = btn.dataset.proposedTrade;
+            restoreBtn.innerHTML = `<i data-lucide="refresh-cw" style="width:13px;height:13px;"></i> Retry`;
+            restoreBtn.onclick = () => generateCard(restoreBtn);
+            card.appendChild(restoreBtn);
+            lucide.createIcons({ nodes: [restoreBtn] });
+          };
+          card.appendChild(img);
+          lucide.createIcons();
+        }
+      } catch (err) {
+        removeGenerateLoading(loading);
+        const errDiv = document.createElement('div');
+        errDiv.className = 'draft-response';
+        errDiv.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+        errDiv.style.background = '#fef2f2';
+        errDiv.innerHTML = `
+          <div class="draft-response-header">
+            <span class="draft-response-label" style="color:#dc2626;">Error</span>
+          </div>
+          <div class="draft-response-text" style="color:#991b1b;">Failed to generate card. Please try again.</div>`;
+        card.appendChild(errDiv);
+        // Restore the button
+        const restoreBtn = document.createElement('button');
+        restoreBtn.className = 'generate-btn';
+        restoreBtn.setAttribute('aria-label', 'Generate card');
+        restoreBtn.dataset.candidateName = candidateName;
+        restoreBtn.dataset.skill = skill;
+        restoreBtn.dataset.proposedTrade = btn.dataset.proposedTrade;
+        restoreBtn.innerHTML = `<i data-lucide="refresh-cw" style="width:13px;height:13px;"></i> Retry`;
+        restoreBtn.onclick = () => generateCard(restoreBtn);
+        card.appendChild(restoreBtn);
+        lucide.createIcons({ nodes: [restoreBtn] });
+      }
+    }
+
+    // ── Visualise the problem (Mermaid) ──
+    async function visualiseProblem() {
+      const text = document.getElementById('need').value.trim();
+      if (!text) {
+        document.getElementById('need').focus();
+        return;
+      }
+
+      const btn = document.getElementById('visualiseBtn');
+      const diagramOut = document.getElementById('diagramOutput');
+      btn.disabled = true;
+
+      diagramOut.innerHTML = `
+        <div class="visualise-loading">
+          Drawing the problem
+          <span class="visualise-loading-dots">
+            <span></span><span></span><span></span>
+          </span>
+        </div>`;
+
+      try {
+        const res = await fetch('/mermaid', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ need_text: text })
+        });
+        const data = await res.json();
+        btn.disabled = false;
+
+        if (data.mermaid) {
+          try {
+            const code = data.mermaid;
+            const { svg } = await mermaid.render('diagramSvg_' + Date.now(), code);
+            diagramOut.innerHTML = `
+              <div class="diagram-result-box">
+                <div class="diagram-label">The problem, visualised</div>
+                <div class="diagram-svg-container">${svg}</div>
+              </div>`;
+          } catch (renderErr) {
+            console.error('Mermaid render error:', renderErr);
+            diagramOut.innerHTML = `
+              <div class="diagram-result-box">
+                <div class="diagram-label">The problem, visualised</div>
+                <div class="diagram-error">
+                  Couldn't render the diagram. Here's the raw code — try again or check the input:
+                  <pre style="white-space:pre-wrap;margin-top:8px;background:#fff;padding:10px;border-radius:8px;font-size:12px;">${data.mermaid}</pre>
+                </div>
+              </div>`;
+          }
+        } else {
+          diagramOut.innerHTML = `
+            <div class="diagram-result-box">
+              <div class="diagram-label">The problem, visualised</div>
+              <div class="diagram-error">No diagram returned. Please try again.</div>
+            </div>`;
+        }
+      } catch (err) {
+        btn.disabled = false;
+        diagramOut.innerHTML = `
+          <div class="diagram-result-box">
+            <div class="diagram-label">The problem, visualised</div>
+            <div class="diagram-error">Failed to load diagram. Please try again.</div>
+          </div>`;
+      }
+    }
+
+    // ── Skill Passport ──
+    function showSkillPassport() {
+      const overlay = document.getElementById('passportOverlay');
+      const content = document.getElementById('passportContent');
+
+      // Show overlay with loading state
+      overlay.classList.add('visible');
+      content.innerHTML = `
+        <div class="passport-loading">
+          <div class="passport-spinner-ring"></div>
+          <div class="passport-spinner-text">Generating your skill passport…</div>
+        </div>`;
+
+      // POST to /passport
+      fetch('/passport', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: CURRENT_USER.name, skills: CURRENT_USER.skills })
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(result) {
+          if ((result.type === 'local' || result.type === 'url') && result.value) {
+            renderPassport(content, result.value);
+          } else {
+            content.innerHTML = '<div class="passport-loading"><div class="passport-spinner-text">No passport image returned.</div></div>';
+          }
+        })
+        .catch(function() {
+          content.innerHTML = '<div class="passport-loading"><div class="passport-spinner-text">Failed to load passport. Please try again.</div></div>';
+        });
+    }
+
+    function renderPassport(container, imgUrl) {
+      container.innerHTML =
+        '<div class="passport-banner-wrap">' +
+          '<img class="passport-banner" src="' + imgUrl + '" alt="Skill passport banner" onerror="this.src=\'/static/passport_fallback.png\'; this.onerror=function(){ this.src=\'/static/passport_fallback.png\'; }">' +
+          '<div class="passport-banner-gradient"></div>' +
+        '</div>' +
+        '<div class="passport-body">' +
+          '<div class="passport-name">' + CURRENT_USER.name + '</div>' +
+          '<div class="passport-subtitle">Skill Passport</div>' +
+          '<div class="passport-skills-label">Skills</div>' +
+          '<div class="passport-skills">';
+
+      for (var i = 0; i < CURRENT_USER.skills.length; i++) {
+        container.lastElementChild.innerHTML += '<span class="passport-skill-tag">' + CURRENT_USER.skills[i] + '</span>';
+      }
+
+      container.innerHTML += '</div></div>';
+    }
+
+    function closeSkillPassport() {
+      document.getElementById('passportOverlay').classList.remove('visible');
+    }
+
+    function closePassportOnBackdrop(e) {
+      if (e.target === document.getElementById('passportOverlay')) {
+        closeSkillPassport();
+      }
+    }
+  </script>
+</body>
+</html>

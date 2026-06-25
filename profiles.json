@@ -1,0 +1,553 @@
+[
+  {
+    "name": "Wei Jie Lim",
+    "programme": "ISTD",
+    "year": 3,
+    "skills": [
+      "ESP32 firmware in C",
+      "Sensor fusion / Kalman filtering"
+    ],
+    "learning": [
+      "Advanced PCB layout in KiCad"
+    ],
+    "want_to_learn": [
+      "Rhino parametric modelling"
+    ],
+    "available": "Weekday evenings",
+    "evidence": "github.com/weijie-lim/esp32-kalman-demo",
+    "deal_pref": "trade",
+    "reputation": 5
+  },
+  {
+    "name": "Aisha binte Osman",
+    "programme": "DAI",
+    "year": 2,
+    "skills": [
+      "Figma wireframing",
+      "dev handoff"
+    ],
+    "learning": [
+      "Python for machine learning"
+    ],
+    "want_to_learn": [
+      "SQL query optimization"
+    ],
+    "available": "Monday and Wednesday mornings",
+    "evidence": "Behance portfolio link: Aisha UX Case Study - Campus Navigator App",
+    "deal_pref": "trade",
+    "reputation": 3
+  },
+  {
+    "name": "Rajesh Kumar",
+    "programme": "ESD",
+    "year": 4,
+    "skills": [
+      "RF antenna design",
+      "MATLAB simulation"
+    ],
+    "learning": [
+      "Embedded Linux systems"
+    ],
+    "want_to_learn": [
+      "3D printing post-processing"
+    ],
+    "available": "Weekends",
+    "evidence": "Published paper on UWB localization at IEEE Student Conference 2023",
+    "deal_pref": "paid",
+    "reputation": 5
+  },
+  {
+    "name": "Chloe Tan",
+    "programme": "ASD",
+    "year": 2,
+    "skills": [
+      "Rhino parametric modelling",
+      "Laser cutting workflows"
+    ],
+    "learning": [
+      "Grasshopper scripting"
+    ],
+    "want_to_learn": [
+      "Public speaking and pitch delivery"
+    ],
+    "available": "Thursday afternoons",
+    "evidence": "Final year studio project: Sustainable Housing Module",
+    "deal_pref": "trade",
+    "reputation": 2
+  },
+  {
+    "name": "Marcus Chen",
+    "programme": "ISTD",
+    "year": 1,
+    "skills": [
+      "Basic Python scripting",
+      "Canva graphic design"
+    ],
+    "learning": [
+      "C programming fundamentals"
+    ],
+    "want_to_learn": [
+      "Electronics soldering and testing"
+    ],
+    "available": "Evenings",
+    "evidence": "Coursework: CS1010E Final Project Code Repository",
+    "deal_pref": "free",
+    "reputation": 1
+  },
+  {
+    "name": "Sarah Ng",
+    "programme": "EPD",
+    "year": 3,
+    "skills": [
+      "SolidWorks CAD assembly",
+      "Rapid prototyping with PLA"
+    ],
+    "learning": [
+      "Mechanical tolerances and fits"
+    ],
+    "want_to_learn": [
+      "UI/UX design principles"
+    ],
+    "available": "Tuesday and Friday mornings",
+    "evidence": "Hackathon 2023: Best Hardware Prototype Award",
+    "deal_pref": "trade",
+    "reputation": 4
+  },
+  {
+    "name": "Zain Abdullah",
+    "programme": "DAI",
+    "year": 2,
+    "skills": [
+      "Generative Adversarial Networks (GANs)",
+      "Image processing in OpenCV"
+    ],
+    "learning": [
+      "Data visualization with D3.js"
+    ],
+    "want_to_learn": [
+      "Hardware integration basics"
+    ],
+    "available": "Weekend afternoons",
+    "evidence": "Kaggle Competition Top 10% in Image Segmentation",
+    "deal_pref": "paid",
+    "reputation": 3
+  },
+  {
+    "name": "Li Na Wong",
+    "programme": "ESD",
+    "year": 1,
+    "skills": [
+      "Latex technical writing",
+      "Excel data analysis"
+    ],
+    "learning": [
+      "Control theory basics"
+    ],
+    "want_to_learn": [
+      "Public speaking techniques"
+    ],
+    "available": "Wednesday evenings",
+    "evidence": "Coursework: First-year Engineering Report",
+    "deal_pref": "free",
+    "reputation": 1
+  },
+  {
+    "name": "David Teo",
+    "programme": "ISTD",
+    "year": 3,
+    "skills": [
+      "Node.js backend development",
+      "MongoDB database management"
+    ],
+    "learning": [
+      "Docker containerization"
+    ],
+    "want_to_learn": [
+      "Front-end React framework"
+    ],
+    "available": "Flexible weekdays",
+    "evidence": "Deployed full-stack app on Heroku for student club management",
+    "deal_pref": "trade",
+    "reputation": 4
+  },
+  {
+    "name": "Priya Sharma",
+    "programme": "ASD",
+    "year": 4,
+    "skills": [
+      "SketchUp massing studies",
+      "Architectural rendering"
+    ],
+    "learning": [
+      "BIM collaboration tools"
+    ],
+    "want_to_learn": [
+      "Urban planning policy"
+    ],
+    "available": "Mornings only",
+    "evidence": "Internship at SOM Singapore: Sustainability Module Design",
+    "deal_pref": "paid",
+    "reputation": 5
+  },
+  {
+    "name": "Ryan Goh",
+    "programme": "EPD",
+    "year": 2,
+    "skills": [
+      "Arduino IoT connectivity",
+      "Basic electronics troubleshooting"
+    ],
+    "learning": [
+      "3D printing maintenance"
+    ],
+    "want_to_learn": [
+      "Advanced CAD surfacing"
+    ],
+    "available": "Afternoons",
+    "evidence": "Maker Space logbook: 50+ hours of extruder maintenance",
+    "deal_pref": "trade",
+    "reputation": 2
+  },
+  {
+    "name": "Fatima Al-Hassan",
+    "programme": "DAI",
+    "year": 1,
+    "skills": [
+      "Adobe Illustrator vector art",
+      "Typography basics"
+    ],
+    "learning": [
+      "Design history"
+    ],
+    "want_to_learn": [
+      "Coding for designers (JS)"
+    ],
+    "available": "Evenings",
+    "evidence": "Portfolio: Brand Identity for Local Cafe",
+    "deal_pref": "free",
+    "reputation": 1
+  },
+  {
+    "name": "Jason Lee",
+    "programme": "ISTD",
+    "year": 4,
+    "skills": [
+      "C++ game engine development",
+      "Performance profiling"
+    ],
+    "learning": [
+      "Ray tracing algorithms"
+    ],
+    "want_to_learn": [
+      "Hardware acceleration (CUDA)"
+    ],
+    "available": "Weekends",
+    "evidence": "GitHub: Custom Physics Engine v2.0",
+    "deal_pref": "paid",
+    "reputation": 4
+  },
+  {
+    "name": "Mei Ling Chua",
+    "programme": "ESD",
+    "year": 2,
+    "skills": [
+      "Sensor fusion / Kalman filtering",
+      "Python data analysis"
+    ],
+    "learning": [
+      "Robotics kinematics"
+    ],
+    "want_to_learn": [
+      "Mechanical design for manufacturability"
+    ],
+    "available": "Thursday afternoons",
+    "evidence": "Research assistant in autonomous drone lab",
+    "deal_pref": "trade",
+    "reputation": 3
+  },
+  {
+    "name": "Amir bin Hassan",
+    "programme": "ASD",
+    "year": 3,
+    "skills": [
+      "Rhino parametric modelling",
+      "Computational design scripts"
+    ],
+    "learning": [
+      "Sustainable materials research"
+    ],
+    "want_to_learn": [
+      "Pitching to non-technical stakeholders"
+    ],
+    "available": "Monday and Wednesday",
+    "evidence": "Studio Project: Parametric Fa\u00e7ade Optimization",
+    "deal_pref": "trade",
+    "reputation": 3
+  },
+  {
+    "name": "Sophia Koh",
+    "programme": "EPD",
+    "year": 1,
+    "skills": [
+      "Basic hand tool usage",
+      "Safety protocol compliance"
+    ],
+    "learning": [
+      "Engineering drawing standards"
+    ],
+    "want_to_learn": [
+      "CAD software proficiency"
+    ],
+    "available": "Anytime in Maker Space",
+    "evidence": "Orientation Workshop Certificate",
+    "deal_pref": "free",
+    "reputation": 1
+  },
+  {
+    "name": "Nathan Sim",
+    "programme": "ISTD",
+    "year": 2,
+    "skills": [
+      "SQL query optimization",
+      "Database normalization"
+    ],
+    "learning": [
+      "API security best practices"
+    ],
+    "want_to_learn": [
+      "Front-end state management"
+    ],
+    "available": "Evenings",
+    "evidence": "Coursework: High-performance Query Tuning Case Study",
+    "deal_pref": "trade",
+    "reputation": 2
+  },
+  {
+    "name": "Jasmine Lim",
+    "programme": "DAI",
+    "year": 3,
+    "skills": [
+      "User research interviews",
+      "Persona creation"
+    ],
+    "learning": [
+      "Accessibility standards (WCAG)"
+    ],
+    "want_to_learn": [
+      "Motion graphics in After Effects"
+    ],
+    "available": "Tuesday and Thursday mornings",
+    "evidence": "UX Audit Report for University Library Portal",
+    "deal_pref": "paid",
+    "reputation": 3
+  },
+  {
+    "name": "Daniel Ong",
+    "programme": "ESD",
+    "year": 4,
+    "skills": [
+      "System dynamics modeling",
+      "Stochastic processes"
+    ],
+    "learning": [
+      "Supply chain analytics"
+    ],
+    "want_to_learn": [
+      "Machine learning operations (MLOps)"
+    ],
+    "available": "Weekends",
+    "evidence": "Thesis: Optimizing Traffic Flow in Smart Cities",
+    "deal_pref": "trade",
+    "reputation": 4
+  },
+  {
+    "name": "Evelyn Tan",
+    "programme": "ASD",
+    "year": 1,
+    "skills": [
+      "Traditional sketching",
+      "Model making with foam core"
+    ],
+    "learning": [
+      "Digital photography for documentation"
+    ],
+    "want_to_learn": [
+      "Basic CAD modeling"
+    ],
+    "available": "Afternoons",
+    "evidence": "Studio Journal: Manual Construction Techniques",
+    "deal_pref": "free",
+    "reputation": 1
+  },
+  {
+    "name": "Kelvin Yeo",
+    "programme": "EPD",
+    "year": 3,
+    "skills": [
+      "Firmware debugging in C",
+      "Oscilloscope usage"
+    ],
+    "learning": [
+      "Power electronics"
+    ],
+    "want_to_learn": [
+      "Cloud IoT platforms (AWS/Azure)"
+    ],
+    "available": "Friday afternoons",
+    "evidence": "Competiton: RoboMaster Subsystem Controller Design",
+    "deal_pref": "trade",
+    "reputation": 3
+  },
+  {
+    "name": "Zara Hussain",
+    "programme": "ISTD",
+    "year": 1,
+    "skills": [
+      "Java basics",
+      "Object-oriented programming concepts"
+    ],
+    "learning": [
+      "Algorithm complexity analysis"
+    ],
+    "want_to_learn": [
+      "Version control with Git"
+    ],
+    "available": "Evenings",
+    "evidence": "CS1010 Programming Assignment Repository",
+    "deal_pref": "free",
+    "reputation": 1
+  },
+  {
+    "name": "Benjamin Low",
+    "programme": "DAI",
+    "year": 2,
+    "skills": [
+      "Color theory application",
+      "Print production prep"
+    ],
+    "learning": [
+      "Branding strategy"
+    ],
+    "want_to_learn": [
+      "Video editing and storytelling"
+    ],
+    "available": "Weekends",
+    "evidence": "Event Poster Series for Arts Festival",
+    "deal_pref": "trade",
+    "reputation": 2
+  },
+  {
+    "name": "Natasha Chong",
+    "programme": "ESD",
+    "year": 3,
+    "skills": [
+      "RF sensor integration",
+      "Wireless communication protocols"
+    ],
+    "learning": [
+      "Signal processing in frequency domain"
+    ],
+    "want_to_learn": [
+      "Mechanical enclosures for electronics"
+    ],
+    "available": "Monday mornings",
+    "evidence": "Project: Low-power IoT Environmental Sensor Network",
+    "deal_pref": "paid",
+    "reputation": 4
+  },
+  {
+    "name": "Eric Tan",
+    "programme": "ASD",
+    "year": 2,
+    "skills": [
+      "Lumion rendering",
+      "Site analysis mapping"
+    ],
+    "learning": [
+      "Green building certification systems"
+    ],
+    "want_to_learn": [
+      "Parametric scripting for architecture"
+    ],
+    "available": "Thursday afternoons",
+    "evidence": "Competition Entry: Vertical Forest Concept",
+    "deal_pref": "trade",
+    "reputation": 2
+  },
+  {
+    "name": "Hannah Lim",
+    "programme": "EPD",
+    "year": 4,
+    "skills": [
+      "Product design management",
+      "User testing facilitation"
+    ],
+    "learning": [
+      "Industrial design trends"
+    ],
+    "want_to_learn": [
+      "Advanced robotics control"
+    ],
+    "available": "Flexible",
+    "evidence": "Capstone: Smart Home Assistant Device Development",
+    "deal_pref": "paid",
+    "reputation": 5
+  },
+  {
+    "name": "Vikram Singh",
+    "programme": "ISTD",
+    "year": 2,
+    "skills": [
+      "Linux system administration",
+      "Shell scripting automation"
+    ],
+    "learning": [
+      "Network security fundamentals"
+    ],
+    "want_to_learn": [
+      "Cloud infrastructure as code"
+    ],
+    "available": "Weekends",
+    "evidence": "Personal Homelab Setup Documentation",
+    "deal_pref": "trade",
+    "reputation": 3
+  },
+  {
+    "name": "Catherine Lee",
+    "programme": "DAI",
+    "year": 1,
+    "skills": [
+      "Watercolor illustration",
+      "Concept art basics"
+    ],
+    "learning": [
+      "Digital painting tools"
+    ],
+    "want_to_learn": [
+      "Typography and layout"
+    ],
+    "available": "Evenings",
+    "evidence": "Sketchbook: Daily Character Studies",
+    "deal_pref": "free",
+    "reputation": 1
+  },
+  {
+    "name": "Aaron Tan",
+    "programme": "ESD",
+    "year": 4,
+    "skills": [
+      "Kalman filtering implementation",
+      "Matlab/Simulink modeling"
+    ],
+    "learning": [
+      "Autonomous vehicle stack integration"
+    ],
+    "want_to_learn": [
+      "Real-time embedded C++"
+    ],
+    "available": "Afternoons",
+    "evidence": "IEEE Paper: Extended Kalman Filter for SLAM",
+    "deal_pref": "paid",
+    "reputation": 5
+  }
+]
